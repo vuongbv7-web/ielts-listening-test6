@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Listening Practice Test 6 (Interactive)</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; background-color: #f4f4f4; }
+        .container { background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1, h2, h3 { color: #2c3e50; }
+        .part-header { background-color: #2c3e50; color: #fff; padding: 10px 15px; margin-top: 30px; border-radius: 5px; }
+        
+        /* Audio Player */
+        .audio-player { position: sticky; top: 0; background: #fff; padding: 15px; border-bottom: 2px solid #ddd; z-index: 100; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .audio-player audio { width: 100%; }
+
+        /* Questions Layout */
+        .question-block { margin-bottom: 20px; padding: 10px; border-bottom: 1px solid #eee; position: relative; }
+        .q-text { font-weight: 600; margin-bottom: 8px; display: inline-block; }
+        
+        /* Inputs */
+        input[type="text"] { border: 1px solid #ccc; padding: 5px; border-radius: 4px; width: 150px; font-size: 14px; }
+        input[type="text"]:focus { border-color: #3498db; outline: none; }
+        input:disabled { background-color: #e9ecef; cursor: not-allowed; color: #555; }
+        
+        /* Table Styles (Part 1) */
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 0.95em; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; vertical-align: top; }
+        th { background-color: #e9ecef; }
+        
+        /* Multiple Choice */
+        .options label { display: block; margin-bottom: 5px; cursor: pointer; }
+        .options input { margin-right: 10px; }
+
+        /* Map & Flowchart */
+        .map-placeholder { width: 100%; height: 300px; background-color: #eee; display: flex; align-items: center; justify-content: center; border: 2px dashed #aaa; margin-bottom: 20px; color: #666; font-style: italic; }
+        .flow-chart { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        .flow-box { border: 1px solid #333; padding: 15px; width: 80%; text-align: center; background: #fff; position: relative; }
+        .flow-arrow { font-size: 20px; color: #333; }
+        .box-list { border: 1px solid #333; padding: 10px; display: inline-block; margin-bottom: 20px; background: #f9f9f9; }
+
+        /* Results & Feedback UI */
+        .result-icon { margin-left: 8px; font-weight: bold; font-size: 1.1em; }
+        .correct { color: #27ae60; } /* Green */
+        .incorrect { color: #c0392b; } /* Red */
+        
+        /* Explanation Button & Box */
+        .explanation-btn { 
+            background: #3498db; 
+            color: white; 
+            border: none; 
+            padding: 4px 10px; 
+            margin-top: 5px; 
+            cursor: pointer; 
+            border-radius: 3px; 
+            font-size: 12px; 
+            display: inline-block; /* Quan trọng để hiện nút */
+        }
+        .explanation-btn:hover { background: #2980b9; }
+        
+        .explanation-text { 
+            display: none; /* Mặc định ẩn nội dung giải thích */
+            margin-top: 8px; 
+            background-color: #fff3cd; 
+            padding: 10px; 
+            border-left: 4px solid #f1c40f; 
+            font-size: 0.9em; 
+            color: #856404; 
+            border-radius: 4px;
+        }
+
+        /* Score Dashboard */
+        #score-board { display: none; background: #e8f6f3; border: 2px solid #27ae60; padding: 20px; margin-bottom: 30px; border-radius: 8px; }
+        #final-score { font-size: 2em; font-weight: bold; color: #2c3e50; }
+        #band-score { font-size: 1.5em; color: #d35400; font-weight: bold; }
+        #feedback-comment { font-style: italic; color: #555; margin-top: 10px; padding-top: 10px; border-top: 1px solid #ccc; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px; }
+        .stat-box { background: white; padding: 10px; border-radius: 5px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); text-align: center; }
+        .stat-box strong { color: #2c3e50; display: block; margin-bottom: 5px; }
+
+        .submit-btn { display: block; width: 100%; padding: 15px; background: #2c3e50; color: white; font-size: 18px; border: none; cursor: pointer; border-radius: 5px; margin-top: 30px; transition: background 0.3s; }
+        .submit-btn:hover { background: #34495e; }
+        .submit-btn:disabled { background: #95a5a6; cursor: default; display: none; }
+
+    </style>
+</head>
+<body>
+
+<div class="audio-player">
+    <strong>Audio Source:</strong>
+    <audio controls src="'/Users/macos/Downloads/IELTS Listening Practice Test 6/IELTS Listening Test 6.mp3'"></audio>
+</div>
+
+<div class="container">
+    <h1>Exam Practice Test 6 - Listening</h1>
+    
+    <div id="score-board">
+        <div>Total Score: <span id="final-score">0/40</span></div>x
+        <div>IELTS Band Score: <span id="band-score">0.0</span></div>
+        <div class="stats-grid" id="part-breakdown">
+            </div>
+        <div id="feedback-comment"></div>
+    </div>
+
+    <div class="part-header">Part 1: Questions 1-10</div>
+    <h3>Kingstown Tours</h3>
+    <p><em>Complete the table below. Write <strong>ONE WORD ONLY AND/OR A NUMBER</strong>.</em></p>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Name of tour</th>
+                <th>Price</th>
+                <th>Main activities</th>
+                <th>Other information</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Cave Explorers</td>
+                <td>$93</td>
+                <td>
+                    • go in a small <strong>1</strong> <input type="text" id="q1" data-key="train"> to the other side of the lake<br>
+                    • explore the caves
+                </td>
+                <td>• minimum age of <strong>2</strong> <input type="text" id="q2" data-key="5|five"> years</td>
+            </tr>
+            <tr>
+                <td>Silver Fjord</td>
+                <td>$220</td>
+                <td>
+                    • travel by <strong>3</strong> <input type="text" id="q3" data-key="coach|bus"> to the fjord<br>
+                    • at Easten go for a <strong>4</strong> <input type="text" id="q4" data-key="walk"> <br>
+                    • cruise on the fjord<br>
+                    • see mountains and a large <strong>5</strong> <input type="text" id="q5" data-key="waterfall">
+                </td>
+                <td>
+                    • eat a barbecue lunch<br>
+                    • see marine life such as seals and <strong>6</strong> <input type="text" id="q6" data-key="whales">
+                </td>
+            </tr>
+            <tr>
+                <td>High Country</td>
+                <td>$105</td>
+                <td>
+                    • visit a historic home<br>
+                    • lunch is in the <strong>7</strong> <input type="text" id="q7" data-key="garden"> <br>
+                    • in the afternoon visit a <strong>8</strong> <input type="text" id="q8" data-key="farm">
+                </td>
+                <td>• this tour has excellent reviews</td>
+            </tr>
+            <tr>
+                <td>Zipline</td>
+                <td>$75</td>
+                <td>• travel on a zipline above an old <strong>9</strong> <input type="text" id="q9" data-key="forest"></td>
+                <td>• reach speeds of <strong>10</strong> <input type="text" id="q10" data-key="43"> miles per hour</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="part-header">Part 2: Questions 11-20</div>
+    <h3>Willford Living Museum</h3>
+    <p><em>Questions 11-15: Choose the correct letter, <strong>A, B or C</strong>.</em></p>
+
+    <div class="question-block" id="qb-11">
+        <div class="q-text">11. In the early 1800s most land in Willford was</div>
+        <div class="options">
+            <label><input type="radio" name="q11" value="A"> A. occupied by houses.</label>
+            <label><input type="radio" name="q11" value="B"> B. used for farming.</label>
+            <label><input type="radio" name="q11" value="C"> C. covered in trees.</label>
+        </div>
+    </div>
+
+    <div class="question-block" id="qb-12">
+        <div class="q-text">12. What happened in 1830 in Willford?</div>
+        <div class="options">
+            <label><input type="radio" name="q12" value="A"> A. Ships started to be built nearby.</label>
+            <label><input type="radio" name="q12" value="B"> B. The first trains arrived in the town.</label>
+            <label><input type="radio" name="q12" value="C"> C. Valuable substances were found underground.</label>
+        </div>
+    </div>
+
+    <div class="question-block" id="qb-13">
+        <div class="q-text">13. By the 1870s Willford was most famous for making</div>
+        <div class="options">
+            <label><input type="radio" name="q13" value="A"> A. various metal objects.</label>
+            <label><input type="radio" name="q13" value="B"> B. all types of clothing.</label>
+            <label><input type="radio" name="q13" value="C"> C. plates and cups.</label>
+        </div>
+    </div>
+
+    <div class="question-block" id="qb-14">
+        <div class="q-text">14. What does the guide say about visitors to the museum these days?</div>
+        <div class="options">
+            <label><input type="radio" name="q14" value="A"> A. 900 visitors enter on a typical day.</label>
+            <label><input type="radio" name="q14" value="B"> B. 7,600 visitors arrive every week.</label>
+            <label><input type="radio" name="q14" value="C"> C. 300,000 visitors come each year.</label>
+        </div>
+    </div>
+
+    <div class="question-block" id="qb-15">
+        <div class="q-text">15. The museum is also sometimes used</div>
+        <div class="options">
+            <label><input type="radio" name="q15" value="A"> A. as a location for filming.</label>
+            <label><input type="radio" name="q15" value="B"> B. for business conferences.</label>
+            <label><input type="radio" name="q15" value="C"> C. by people getting married.</label>
+        </div>
+    </div>
+
+    <p><em>Questions 16-20: Label the map below. Write the correct letter, <strong>A-H</strong>.</em></p>
+    
+    <div class="https://storage.googleapis.com/prep-storage-service/elements/1_1664874766_1664874766.jpeg">
+    </div>
+<style>
+    /* ... các phần CSS khác giữ nguyên ... */
+    
+    .map-container { 
+        width: 100%; 
+        max-width: 600px; /* Giới hạn độ rộng để ảnh không bị vỡ */
+        margin: 20px auto; 
+        border: 2px solid #ccc;
+        padding: 10px;
+        background: #fff;
+        border-radius: 8px;
+    }
+    .map-image { 
+        width: 100%; 
+        height: auto; 
+        display: block; 
+    }
+    
+    /* ... các phần CSS khác giữ nguyên ... */
+</style>
+
+<div class="map-container">
+    <img src="https://storage.googleapis.com/prep-storage-service/elements/1_1664874766_1664874766.jpeg" 
+         alt="Willford Living Museum Map" 
+         class="map-image">
+</div>
+
+<div class="question-block" id="qb-16">
+    
+    <div class="question-block" id="qb-16">
+        <strong>16</strong>. Old bakery: <input type="text" id="q16" data-key="C" maxlength="1" style="width: 50px; text-transform: uppercase;">
+    </div>
+    <div class="question-block" id="qb-17">
+        <strong>17</strong>. Doctor's surgery: <input type="text" id="q17" data-key="F" maxlength="1" style="width: 50px; text-transform: uppercase;">
+    </div>
+    <div class="question-block" id="qb-18">
+        <strong>18</strong>. Cooper's Cottage: <input type="text" id="q18" data-key="A" maxlength="1" style="width: 50px; text-transform: uppercase;">
+    </div>
+    <div class="question-block" id="qb-19">
+        <strong>19</strong>. Stables: <input type="text" id="q19" data-key="H" maxlength="1" style="width: 50px; text-transform: uppercase;">
+    </div>
+    <div class="question-block" id="qb-20">
+        <strong>20</strong>. Old school: <input type="text" id="q20" data-key="E" maxlength="1" style="width: 50px; text-transform: uppercase;">
+    </div>
+
+    <div class="part-header">Part 3: Questions 21-30</div>
+    
+    <div class="question-block" id="qb-21-22">
+        <p><em>Questions 21-22: Choose <strong>TWO</strong> letters, <strong>A-E</strong>.</em></p>
+        <p>According to the students, what are the <strong>TWO</strong> most important benefits of market research?</p>
+        <div class="options">
+            <label><input type="checkbox" name="q21_22" value="A"> A. Selecting the best advertising</label>
+            <label><input type="checkbox" name="q21_22" value="B"> B. Reducing the levels of risks</label>
+            <label><input type="checkbox" name="q21_22" value="C"> C. Building confidence among employees</label>
+            <label><input type="checkbox" name="q21_22" value="D"> D. Saving money in the long run</label>
+            <label><input type="checkbox" name="q21_22" value="E"> E. Identifying new opportunities</label>
+        </div>
+    </div>
+
+    <div class="question-block" id="qb-23-24">
+        <p><em>Questions 23-24: Choose <strong>TWO</strong> letters, <strong>A-E</strong>.</em></p>
+        <p>Which do the students agree are <strong>TWO</strong> valid criticisms of market research?</p>
+        <div class="options">
+            <label><input type="checkbox" name="q23_24" value="A"> A. It does not reveal any new information.</label>
+            <label><input type="checkbox" name="q23_24" value="B"> B. Its benefits are hard to measure.</label>
+            <label><input type="checkbox" name="q23_24" value="C"> C. It takes too much time to carry out.</label>
+            <label><input type="checkbox" name="q23_24" value="D"> D. It makes use of too much specialist language.</label>
+            <label><input type="checkbox" name="q23_24" value="E"> E. Its findings are sometimes wrong.</label>
+        </div>
+    </div>
+
+    <div class="question-block" id="qb-25-26">
+        <p><em>Questions 25-26: Choose <strong>TWO</strong> letters, <strong>A-E</strong>.</em></p>
+        <p>The students are surprised by the success of which <strong>TWO</strong> sources of information.</p>
+        <div class="options">
+            <label><input type="checkbox" name="q25_26" value="A"> A. face-to-face communication</label>
+            <label><input type="checkbox" name="q25_26" value="B"> B. official government statistics</label>
+            <label><input type="checkbox" name="q25_26" value="C"> C. the media and social media</label>
+            <label><input type="checkbox" name="q25_26" value="D"> D. online surveys of public opinion</label>
+            <label><input type="checkbox" name="q25_26" value="E"> E. filming customers as they shop</label>
+        </div>
+    </div>
+
+    <p><em>Questions 27-30: Complete the flow-chart below. Choose <strong>FOUR</strong> answers from the box and write the correct letter, <strong>A-F</strong>.</em></p>
+    
+    <div style="text-align:center;">
+        <div class="box-list">
+            A. written records &nbsp;&nbsp; B. online studies &nbsp;&nbsp; C. specific questions <br>
+            D. individual responsibility &nbsp;&nbsp; E. proper planning &nbsp;&nbsp; F. regular meetings
+        </div>
+    </div>
+
+    <h3>Market Research Using a Business's Own Resources</h3>
+    <div class="flow-chart">
+        <div class="flow-box">Begin with staff education to maximise the chances of success.</div>
+        <div class="flow-arrow">⬇</div>
+        <div class="flow-box" id="qb-27">Give staff examples of <strong>27</strong> <input type="text" id="q27" data-key="C" maxlength="1" style="width:40px; text-transform:uppercase"> that will be helpful every day.</div>
+        <div class="flow-arrow">⬇</div>
+        <div class="flow-box" id="qb-28">The BQR Group says that staff should make use of <strong>28</strong> <input type="text" id="q28" data-key="A" maxlength="1" style="width:40px; text-transform:uppercase"> each week.</div>
+        <div class="flow-arrow">⬇</div>
+        <div class="flow-box" id="qb-29">Having <strong>29</strong> <input type="text" id="q29" data-key="F" maxlength="1" style="width:40px; text-transform:uppercase"> is motivating for staff, according to Business Guide.</div>
+        <div class="flow-arrow">⬇</div>
+        <div class="flow-box">Provide detailed feedback about any changes that you decide to make.</div>
+        <div class="flow-arrow">⬇</div>
+        <div class="flow-box" id="qb-30">Allow staff to have <strong>30</strong> <input type="text" id="q30" data-key="D" maxlength="1" style="width:40px; text-transform:uppercase"> to ensure continued participation.</div>
+    </div>
+
+    <div class="part-header">Part 4: Questions 31-40</div>
+    <h3>Drinking Water</h3>
+    <p><em>Complete the notes below. Write <strong>ONE WORD ONLY</strong> for each answer.</em></p>
+
+    <div style="border: 1px solid #ccc; padding: 20px; background: #fafafa;">
+        <h4>Introduction</h4>
+        <ul>
+            <li>Drinking water is essential for human life.</li>
+            <li>The '8 glasses a day' rule is a myth, except for the <strong>31</strong> <input type="text" id="q31" data-key="elderly|old">.</li>
+        </ul>
+        
+        <h4>Some effects of water on the body</h4>
+        <ul>
+            <li>Drinking before <strong>32</strong> <input type="text" id="q32" data-key="meals|food|eating"> may assist weight loss.</li>
+            <li>Dr Amaldi's study shows that water speeds up <strong>33</strong> <input type="text" id="q33" data-key="digestion">.</li>
+            <li>A US research study showed that dehydrated bodies cannot control <strong>34</strong> <input type="text" id="q34" data-key="temperature"> so well.</li>
+            <li>There is no evidence that drinking water results in better <strong>35</strong> <input type="text" id="q35" data-key="skin|complexion">.</li>
+        </ul>
+
+        <h4>The brain</h4>
+        <ul>
+            <li>Women who drank lots of water had fewer <strong>36</strong> <input type="text" id="q36" data-key="headaches">.</li>
+            <li>Men suffered more <strong>37</strong> <input type="text" id="q37" data-key="anxiety"> with insufficient water.</li>
+        </ul>
+    </div>
+
+    <p><em>Complete the summary below. Write <strong>ONE WORD ONLY</strong> for each answer.</em></p>
+    <div style="border: 1px solid #ccc; padding: 20px; background: #fafafa; margin-top: 15px;">
+        <h4>Too much water?</h4>
+        <p>
+            Drinking too much water is not a common problem. Australian research has shown that people have difficulty <strong>38</strong> <input type="text" id="q38" data-key="swallowing"> when they have drunk enough. But occasionally people have become sick from too much water, particularly groups of <strong>39</strong> <input type="text" id="q39" data-key="athletes">. This may be because they have high levels of <strong>40</strong> <input type="text" id="q40" data-key="salt|sodium"> in their blood. The best advice is to drink when you are thirsty.
+        </p>
+    </div>
+
+    <button id="btn-submit" class="submit-btn" onclick="submitTest()">SUBMIT TEST</button>
+
+</div>
+
+<script>
+    // DATA CẤU HÌNH ĐÁP ÁN VÀ EXPLANATIONS
+    const explanations = {
+        1: "go in a = travelling; small = little. Distraction: They have to go to the other side of a lake and the woman asks if that's by boat, but the man says it's in a little train.",
+        2: "minimum age of = must be 5 or older. Distraction: The woman says her children are 7 and 10, and the man says they 'will be fine'.",
+        3: "travel by = go in a. Distraction: The woman asks if they fly but the man replies that flying is more expensive and on this tour they go by coach.",
+        4: "go for a walk = take a walk. Distraction: Here, the woman asks if they can take a 'walk', which is then confirmed by the man. A 'path' is also mentioned.",
+        5: "large = huge. Waterfall mentioned as part of the view.",
+        6: "Distraction: The woman asks if they will see dolphins but the man replies that they won't in 'that part of the country'. Answer is whales.",
+        7: "Distraction: The woman asks if lunch is inside the house, but the man says it's in the garden.",
+        8: "Distraction: The man mentions the 'city' but is referring to visitors who are from the city. Answer is farm.",
+        9: "old = ancient. Distraction: The woman refers to the forest before the man confirms it.",
+        10: "reach speeds of = how fast do you go. The first speed given is km/h, woman asks for miles. Man says 43.",
+        11: "B. used for farming = place where local people kept animals or grew crops. Distraction A: no large urban settlements. Distraction C: forests cut down.",
+        12: "C. valuable substances = rich deposits of coal and other mineral. underground = mines were built.",
+        13: "A. various metal objects = all sorts of tools, machinery. Distraction B: fabrics not best known for. C: pottery not successful.",
+        14: "C. each = per. Distraction A: 9 millionth implies huge total, not daily. B: 1976 distracts for 7600.",
+        15: "A. location = set for historical scenes; filming = making movies. Distraction B: University research, not business.",
+        16: "C. D is distracting, but C is 'right next to the canal'.",
+        17: "F. G is distracting, but you don't have to walk past the café to get there.",
+        18: "A. B is distracting, but it is not 'right on the summit of Jack's Hill'.",
+        19: "H. G is distracting, but you do not have to 'cross the bridge over the canal' to reach it.",
+        20: "E. C and D are distracting as they are on Rigby Road, but they are not on the corner with Stafford Street.",
+        21: "B/D. B: reducing risk = minimise chances something will go wrong. D: saving money = sums you invest... return on that.",
+        23: "D/E. D: specialist language = jargon, psychographics. E: findings = results; wrong = unreliable.",
+        25: "A/C. A: face-to-face = talking to customers directly. C: media/social media = TV, radio, digital.",
+        27: "C. specific questions = their interactions with customers... What, precisely, should they ask.",
+        28: "A. written records = keep an account... the document. Distraction B: computer mentioned but format doesn't matter.",
+        29: "F. regular meetings = get your staff together round a table. Distraction E: 'looking ahead' mentioned by Stella but not the point.",
+        30: "D. individual responsibility = delegating... so that each staff member is accountable.",
+        31: "elderly / old. except for the = the only group for whom.",
+        32: "meals / food / eating. before = and then had their meals. Distraction: night time/waking up dismissed.",
+        33: "digestion. speeds up = increases the rate at which. Distraction: Stomach mentioned but doesn't fit.",
+        34: "temperature. cannot control = ability to regulate... was compromised.",
+        35: "skin / complexion. results in better = improves the condition of.",
+        36: "headaches. had fewer = were affected more frequently (inverse).",
+        37: "anxiety. suffered more = reported increased feelings of.",
+        38: "swallowing. have difficulty = found problematic.",
+        39: "athletes. particularly = for example.",
+        40: "salt / sodium. have high levels = contains such a high proportion."
+    };
+
+    const questionTypes = {
+        '1-10': 'Form/Table Completion',
+        '11-15': 'Multiple Choice',
+        '16-20': 'Map Labelling',
+        '21-26': 'Multiple Choice (Pick Two)',
+        '27-30': 'Flow-chart Completion',
+        '31-40': 'Note/Summary Completion'
+    };
+
+    const correctAnswersMCQ = {
+        11: 'B', 12: 'C', 13: 'A', 14: 'C', 15: 'A'
+    };
+
+    const correctAnswersPickTwo = {
+        'q21_22': ['B', 'D'],
+        'q23_24': ['D', 'E'],
+        'q25_26': ['A', 'C']
+    };
+
+    function submitTest() {
+        if(!confirm("Are you sure you want to submit? You cannot change answers afterwards.")) return;
+
+        // 1. LOCK ALL INPUTS
+        let allInputs = document.querySelectorAll('input');
+        allInputs.forEach(inp => inp.disabled = true);
+        document.getElementById('btn-submit').style.display = 'none'; // Hide submit button
+
+        let score = 0;
+        let correctCounts = {
+            'Form/Table Completion': 0, 'Multiple Choice': 0, 'Map Labelling': 0, 
+            'Multiple Choice (Pick Two)': 0, 'Flow-chart Completion': 0, 'Note/Summary Completion': 0
+        };
+        
+        let totalCounts = {
+            'Form/Table Completion': 10, 'Multiple Choice': 5, 'Map Labelling': 5, 
+            'Multiple Choice (Pick Two)': 6, 'Flow-chart Completion': 4, 'Note/Summary Completion': 10
+        };
+
+        // --- CHECKING LOGIC ---
+
+        // A. Check Text Inputs (Part 1, Map, Flowchart, Part 4)
+        // IDs: q1-q10, q16-q20, q27-q40
+        const textIds = [];
+        for(let i=1; i<=10; i++) textIds.push(i);
+        for(let i=16; i<=20; i++) textIds.push(i);
+        for(let i=27; i<=40; i++) textIds.push(i);
+
+        textIds.forEach(id => {
+            let el = document.getElementById('q'+id);
+            let userVal = el.value.trim().toLowerCase();
+            let key = el.getAttribute('data-key').toLowerCase();
+            let possibleAnswers = key.split('|');
+            
+            let isCorrect = possibleAnswers.includes(userVal);
+            
+            // Logic tìm parent để append icon và button
+            let parent = el.parentElement;
+            
+            // Xóa feedback cũ nếu có
+            let oldIcon = parent.querySelector('.result-icon');
+            if(oldIcon) oldIcon.remove();
+
+            let span = document.createElement('span');
+            span.className = 'result-icon ' + (isCorrect ? 'correct' : 'incorrect');
+            span.innerHTML = isCorrect ? '✔' : '✘';
+            // Hiện đáp án đúng nếu sai
+            if(!isCorrect) {
+                span.innerHTML += ` <span style="font-size:0.8em; color:#555">(Key: ${possibleAnswers[0]})</span>`;
+            }
+            parent.appendChild(span);
+
+            // Add Explanation Button
+            addExplanationBtn(parent, id);
+
+            if(isCorrect) {
+                score++;
+                updateCategoryScore(id, correctCounts);
+            }
+        });
+
+        // B. Check Single MCQ (Part 2: 11-15)
+        for(let i=11; i<=15; i++) {
+            let radios = document.getElementsByName('q'+i);
+            let userVal = null;
+            let parent = document.getElementById('qb-'+i);
+            
+            for(let r of radios) {
+                if(r.checked) userVal = r.value;
+            }
+
+            let isCorrect = (userVal === correctAnswersMCQ[i]);
+            
+            let oldIcon = parent.querySelector('.result-icon');
+            if(oldIcon) oldIcon.remove();
+
+            let span = document.createElement('span');
+            span.className = 'result-icon ' + (isCorrect ? 'correct' : 'incorrect');
+            span.innerHTML = isCorrect ? '✔' : '✘';
+            if(!isCorrect) span.innerHTML += ` (Key: ${correctAnswersMCQ[i]})`;
+            
+            parent.querySelector('.q-text').appendChild(span);
+            addExplanationBtn(parent, i);
+
+            if(isCorrect) {
+                score++;
+                correctCounts['Multiple Choice']++;
+            }
+        }
+
+        // C. Check Pick Two (Part 3: 21-26)
+        const pickTwoGroups = ['q21_22', 'q23_24', 'q25_26'];
+        pickTwoGroups.forEach((groupName, idx) => {
+            let inputs = document.getElementsByName(groupName);
+            let userSelected = [];
+            for(let inp of inputs) {
+                if(inp.checked) userSelected.push(inp.value);
+            }
+            
+            let correctArr = correctAnswersPickTwo[groupName];
+            let groupScore = 0;
+            userSelected.forEach(val => {
+                if(correctArr.includes(val)) groupScore++;
+            });
+            if(groupScore > 2) groupScore = 2;
+
+            score += groupScore;
+            correctCounts['Multiple Choice (Pick Two)'] += groupScore;
+
+            // UI Feedback
+            let parent = document.getElementById('qb-' + groupName.replace('q','').replace('_','-'));
+            let oldIcon = parent.querySelector('.result-icon');
+            if(oldIcon) oldIcon.remove();
+
+            let span = document.createElement('span');
+            let isPerfect = (groupScore === 2 && userSelected.length === 2);
+            span.className = 'result-icon ' + (isPerfect ? 'correct' : 'incorrect');
+            span.innerHTML = ` [Score: ${groupScore}/2] Key: ${correctArr.join(', ')}`;
+            
+            parent.querySelector('p').appendChild(span);
+            
+            // Map explanation ID (21, 23, 25)
+            let qId = parseInt(groupName.replace('q','').split('_')[0]);
+            addExplanationBtn(parent, qId);
+        });
+
+        // CALCULATE RESULTS
+        let band = calculateBand(score);
+        
+        // Show Dashboard
+        document.getElementById('score-board').style.display = 'block';
+        document.getElementById('final-score').innerText = `${score}/40`;
+        document.getElementById('band-score').innerText = band;
+        
+        // Stats Breakdown
+        let statsHtml = '';
+        let lowestPercent = 100;
+        let weakestType = '';
+
+        for(let type in correctCounts) {
+            let c = correctCounts[type];
+            let t = totalCounts[type];
+            let percent = Math.round((c/t)*100);
+            statsHtml += `<div class="stat-box"><strong>${type}</strong><br>${c}/${t} (${percent}%)</div>`;
+            
+            if(percent < lowestPercent) {
+                lowestPercent = percent;
+                weakestType = type;
+            }
+        }
+        document.getElementById('part-breakdown').innerHTML = statsHtml;
+
+        // Feedback Comment
+        let comment = generateComment(band, weakestType);
+        document.getElementById('feedback-comment').innerHTML = comment;
+
+        window.scrollTo(0,0);
+    }
+
+    function updateCategoryScore(qId, counts) {
+        let type = '';
+        if(qId <= 10) type = 'Form/Table Completion';
+        else if(qId <= 15) type = 'Multiple Choice';
+        else if(qId <= 20) type = 'Map Labelling';
+        else if(qId <= 26) type = 'Multiple Choice (Pick Two)';
+        else if(qId <= 30) type = 'Flow-chart Completion';
+        else type = 'Note/Summary Completion';
+        counts[type]++;
+    }
+
+    function calculateBand(score) {
+        if(score >= 39) return 9.0;
+        if(score >= 37) return 8.5;
+        if(score >= 35) return 8.0;
+        if(score >= 33) return 7.5;
+        if(score >= 30) return 7.0;
+        if(score >= 27) return 6.5;
+        if(score >= 23) return 6.0;
+        if(score >= 20) return 5.5;
+        if(score >= 16) return 5.0;
+        if(score >= 13) return 4.5;
+        if(score >= 10) return 4.0;
+        if(score >= 7) return 3.5;
+        if(score >= 5) return 3.0;
+        return 2.5;
+    }
+
+    function generateComment(band, weakType) {
+        let base = "";
+        if(band >= 8.0) base = "<strong style='color:#27ae60'>Outstanding!</strong> Native-like proficiency.";
+        else if(band >= 7.0) base = "<strong style='color:#2980b9'>Excellent work!</strong> You have a strong command of the language.";
+        else if(band >= 6.0) base = "<strong style='color:#f39c12'>Good job.</strong> You are competent but could refine some details.";
+        else if(band >= 5.0) base = "<strong>Modest score.</strong> You understand the gist but struggle with details.";
+        else base = "<strong>Needs improvement.</strong> Try to practice listening for keywords.";
+
+        if(weakType) {
+            base += `<br>Tip: It seems you struggled most with <strong>${weakType}</strong>. Review strategies for this specific question type.`;
+        }
+        return base;
+    }
+
+    function addExplanationBtn(container, qId) {
+        // Prevent duplicate buttons if function called twice
+        if(container.querySelector('.explanation-btn')) return;
+
+        let btn = document.createElement('button');
+        btn.className = 'explanation-btn';
+        btn.innerText = 'Show Explanation';
+        // IMPORTANT: Ensure it doesn't inherit any accidental display:none
+        btn.style.display = 'block'; 
+        btn.style.marginTop = '8px';
+        
+        let expDiv = document.createElement('div');
+        expDiv.className = 'explanation-text';
+        
+        let text = explanations[qId] || "See answer key details above.";
+        // Handle merged explanations for pick two if needed, default is handled by ID mapping
+        
+        expDiv.innerHTML = `<strong>Explanation Q${qId}:</strong> ${text}`;
+
+        btn.onclick = function() {
+            if(expDiv.style.display === 'block') {
+                expDiv.style.display = 'none';
+                btn.innerText = 'Show Explanation';
+            } else {
+                expDiv.style.display = 'block';
+                btn.innerText = 'Hide Explanation';
+            }
+        };
+
+        container.appendChild(btn);
+        container.appendChild(expDiv);
+    }
+</script>
+
+</body>
+</html>
